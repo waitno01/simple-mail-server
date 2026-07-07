@@ -6,6 +6,36 @@ Repo: [github.com/waitno01/simple-mail-server](https://github.com/waitno01/simpl
 
 ---
 
+## Directory name on your VPS (important)
+
+The GitHub repo is **`simple-mail-server`**, but this codebase expects to live in a folder named **`smtp-discord`** next to **`playtime`**.
+
+`server.js` loads shared OTP detection from a fixed relative path:
+
+```js
+../playtime/lib/otp/otpDetect
+```
+
+If you clone with the default repo name, rename it (or clone into the right folder) so the layout matches:
+
+```bash
+cd /root
+git clone https://github.com/waitno01/simple-mail-server.git smtp-discord
+git clone https://github.com/waitno01/minecraft-afker-donutsmp.git playtime
+```
+
+Expected layout:
+
+```
+/root/
+  smtp-discord/    ← this repo (GitHub: simple-mail-server)
+  playtime/        ← playtime bot pool (GitHub: minecraft-afker-donutsmp)
+```
+
+If you keep different folder names, either rename them as above or edit the `require(...)` path in `server.js` — otherwise OTP detection falls back to built-in regexes only (the playtime bridge via `OTP_BRIDGE_URL` still works).
+
+---
+
 ## What it does
 
 - **Inbox webhook** — every email that arrives gets a Discord embed.
@@ -21,8 +51,8 @@ This server is a **dependency for automated Microsoft OTP auth** in the playtime
 ## Quick start
 
 ```bash
-git clone https://github.com/waitno01/simple-mail-server.git
-cd simple-mail-server
+git clone https://github.com/waitno01/simple-mail-server.git smtp-discord
+cd smtp-discord
 npm install
 cp .env.example .env
 # Edit .env — set MAIL_DOMAIN, Discord webhooks, OTP_BRIDGE_URL
